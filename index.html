@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faisland* — Eksplorasi Mewah Nusantara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* --- KODE COVER BARU (ENHANCED ANIMATION) --- */
+        #luxury-cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.5s ease, filter 1.5s ease;
+        }
+
+        .cover-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            animation: kenBurns 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .cover-content { 
+            text-align: center; 
+            color: white;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            0% { 
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cover-logo { 
+            font-size: 4.5rem; 
+            font-weight: 800; 
+            letter-spacing: 12px; 
+            margin-bottom: 5px;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(197, 163, 88, 0.5),
+                             0 0 40px rgba(197, 163, 88, 0.3);
+            }
+            50% { 
+                text-shadow: 0 0 30px rgba(197, 163, 88, 0.8),
+                             0 0 60px rgba(197, 163, 88, 0.5);
+            }
+        }
+
+        .cover-logo span { 
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; 
+            color: #c5a358; 
+            font-size: 6rem;
+            display: inline-block;
+            animation: floatLetter 3s ease-in-out infinite;
+        }
+
+        @keyframes floatLetter {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cover-sub { 
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; 
+            font-size: 1.3rem; 
+            letter-spacing: 5px; 
+            margin-bottom: 40px; 
+            opacity: 0.9;
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.9; }
+        }
+
+        /* Ornamen Dekoratif Animasi */
+        .decorative-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .deco-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(197, 163, 88, 0.3), transparent);
+            height: 1px;
+        }
+
+        .line-1 {
+            top: 20%;
+            width: 100%;
+            animation: slideRight 8s ease-in-out infinite;
+        }
+
+        .line-2 {
+            bottom: 20%;
+            width: 100%;
+            animation: slideLeft 10s ease-in-out infinite;
+        }
+
+        @keyframes slideRight {
+            0%, 100% { transform: translateX(-100%); opacity: 0; }
+            50% { transform: translateX(100%); opacity: 1; }
+        }
+
+        @keyframes slideLeft {
+            0%, 100% { transform: translateX(100%); opacity: 0; }
+            50% { transform: translateX(-100%); opacity: 1; }
+        }
+
+        /* Partikel Floating */
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(197, 163, 88, 0.6);
+            border-radius: 50%;
+            animation: float 15s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 2s; animation-duration: 12s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 4s; animation-duration: 18s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 1s; animation-duration: 14s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 3s; animation-duration: 16s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; animation-duration: 13s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 2s; animation-duration: 17s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 4s; animation-duration: 15s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 1s; animation-duration: 19s; }
+
+        .btn-enter {
+            background: transparent;
+            color: white;
+            border: 2px solid #c5a358;
+            padding: 18px 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 2s ease-out 1s both;
+        }
+
+        .btn-enter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-enter:hover::before {
+            left: 100%;
+        }
+
+        .btn-enter:hover { 
+            background: #c5a358; 
+            color: black;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(197, 163, 88, 0.3);
+        }
+
+        /* Efek Blur Saat Dibuka */
+        .fade-out {
+            opacity: 0 !important;
+            filter: blur(50px) !important;
+            pointer-events: none;
+        }
+
+        body.locked { overflow: hidden; }
+
+        /* --- CODINGAN ASLI ANDA MULAI DARI SINI --- */
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c5a358;
+            --secondary: #64748b;
+            --white: #ffffff;
+            --bg-body: #fdfdfd;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg-body); 
+            color: var(--primary); 
+            line-height: 1.6;
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+        header.main-nav {
+            position: sticky; top: 0; background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px); z-index: 1000; padding: 18px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; color: var(--primary); display: flex; align-items: center; }
+        .logo span { font-family: 'Playfair Display', serif; font-style: italic; color: var(--accent); font-size: 2.2rem; margin-right: 2px; }
+        
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-size: 0.8rem; font-weight: 700; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .hero { padding: 20px 25px; }
+        .hero-banner {
+            height: 70vh; border-radius: 40px; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1501179691627-eeaa65ea017c?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover; background-position: center; color: white;
+        }
+        .hero-text h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero-text p { font-size: 1.1rem; max-width: 650px; margin: 0 auto 30px; font-weight: 300; }
+
+        .ornamen { text-align: center; margin: 60px 0; opacity: 0.6; }
+        .ornamen img { width: 120px; filter: grayscale(1); }
+
+        #about { padding: 60px 0; }
+        .about-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-images { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); height: 450px; }
+        .img-box { border-radius: 25px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .ib-1 { grid-area: 1 / 1 / 9 / 7; z-index: 2; }
+        .ib-2 { grid-area: 3 / 5 / 11 / 11; border: 10px solid white; }
+
+        .about-content h2 { font-size: 2.2rem; margin-bottom: 25px; font-family: 'Playfair Display', serif; }
+        .about-content p { color: var(--secondary); margin-bottom: 20px; font-size: 0.95rem; text-align: justify; }
+
+        .why-us { padding: 80px 0; background: #f9f7f2; border-radius: 60px; margin: 0 25px; text-align: center; }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+        .why-item { padding: 40px 30px; background: white; border-radius: 30px; transition: var(--transition); border: 1px solid #f0f0f0; }
+        .why-item:hover { transform: translateY(-10px); }
+        .why-item i { color: var(--accent); margin-bottom: 20px; }
+        .why-item h4 { margin-bottom: 10px; font-size: 1.1rem; }
+        .why-item p { font-size: 0.85rem; color: var(--secondary); }
+
+        #tours { padding: 100px 0; }
+        .tour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 25px; overflow: hidden; border: 1px solid #eee; transition: var(--transition); }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .card-img { height: 210px; position: relative; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .badge-price { position: absolute; top: 15px; right: 15px; background: white; padding: 5px 15px; border-radius: 50px; font-weight: 700; font-size: 0.75rem; color: var(--primary); }
+        
+        .card-body { padding: 22px; }
+        .rating { color: #ffc107; font-size: 0.75rem; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; font-weight: 700; }
+        .card-body h5 { font-size: 1.15rem; margin-bottom: 10px; font-family: 'Playfair Display', serif; }
+        .card-body p { font-size: 0.8rem; color: var(--secondary); margin-bottom: 20px; height: 38px; overflow: hidden; }
+        
+        .btn-sm { width: 100%; padding: 12px; border-radius: 12px; border: none; background: var(--primary); color: white; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 0.8rem; text-transform: uppercase; }
+        .btn-sm:hover { background: var(--accent); }
+
+        .faq-section { padding: 100px 0; background-color: #121212; color: white; }
+        .faq-container { max-width: 800px; margin: 40px auto 0; }
+        .faq-box { background: rgba(255,255,255,0.05); border-radius: 20px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; }
+        .faq-header { width: 100%; padding: 25px; background: none; border: none; color: white; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; font-size: 1rem; }
+        .faq-content { padding: 0 25px; max-height: 0; overflow: hidden; transition: 0.4s; color: #bbb; font-size: 0.9rem; }
+        .faq-box.active .faq-content { padding-bottom: 25px; max-height: 200px; }
+
+        #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
+        .modal-card { background: white; padding: 40px; border-radius: 35px; width: 100%; max-width: 450px; position: relative; }
+        .modal-card input, .modal-card select, .modal-card textarea { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 15px; font-size: 0.9rem; }
+        .close-btn { position: absolute; top: 20px; right: 20px; border: none; background: #f0f0f0; padding: 8px; border-radius: 50%; cursor: pointer; }
+
+        footer { padding: 60px 0; text-align: center; border-top: 1px solid #eee; font-size: 0.85rem; color: #999; }
+        .btn-main { background: var(--primary); color: white; padding: 14px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.85rem; transition: 0.3s; border: none; cursor: pointer; text-transform: uppercase; }
+        .btn-main:hover { background: var(--accent); transform: translateY(-3px); }
+    </style>
+</head>
+<body class="locked">
+
+    <div id="luxury-cover">
+        <div class="cover-bg"></div>
+        
+        <!-- Partikel Mengambang -->
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- Garis Dekoratif -->
+        <div class="decorative-lines">
+            <div class="deco-line line-1"></div>
+            <div class="deco-line line-2"></div>
+        </div>
+
+        <div class="cover-content">
+            <div class="cover-logo"><span>F</span>aisland*</div>
+            <p class="cover-sub">The Art of Luxury Travel</p>
+            <button class="btn-enter" onclick="exploreNow()">Mulai Eksplorasi</button>
+        </div>
+    </div>
+
+    <header class="main-nav">
+        <div class="container nav-content">
+            <a href="#" class="logo"><span>F</span>aisland*</a>
+            <nav class="nav-links">
+                <a href="#about">Tentang Kami</a>
+                <a href="#why">Keunggulan</a>
+                <a href="#tours">Destinasi</a>
+                <a href="#faq">Bantuan</a>
+                <button class="btn-main" onclick="openModal()" style="padding: 10px 25px; font-size: 0.75rem;">Reservasi</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <span style="letter-spacing: 5px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;">Warisan Penjelajah Nusantara</span>
+                    <h1>Seni Menikmati Indonesia</h1>
+                    <p>Menghadirkan kenyamanan mutlak di destinasi paling eksotis. Kami merancang perjalanan Tuan dan Nyonya dengan penuh ketelitian.</p>
+                    <button class="btn-main" style="background: white; color: black;" onclick="location.href='#tours'">Lihat Semua Destinasi</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ornamen">
+            <i data-lucide="palmtree" size="40" color="#c5a358"></i>
+        </div>
+
+        <section id="about" class="container">
+            <div class="about-wrapper">
+                <div class="about-images">
+                    <div class="img-box ib-1"><img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=800"></div>
+                    <div class="img-box ib-2"><img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800"></div>
+                </div>
+                <div class="about-content">
+                    <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 10px; letter-spacing: 2px;">CERITA KAMI</h5>
+                    <h2>Menyentuh Sisi Tersembunyi Pertiwi</h2>
+                    <p>Faisland didirikan dari kecintaan kami terhadap kekayaan alam Indonesia yang tak terbatas. Kami percaya bahwa perjalanan mewah bukan hanya soal fasilitas, tapi soal akses eksklusif dan pengalaman yang menyentuh jiwa.</p>
+                    <p>Kami hadir untuk memastikan setiap langkah Tuan dan Nyonya di Nusantara diiringi dengan layanan kelas dunia, mulai dari penjemputan pribadi hingga pendampingan butler selama 24 jam.</p>
+                    <button class="btn-main" onclick="alert('Terima kasih! Brosur digital akan segera kami kirimkan.')">Baca Selengkapnya</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-us" id="why">
+            <div class="container">
+                <h2 style="font-size: 2.2rem; font-family: 'Playfair Display', serif;">Mengapa Bersama Faisland?</h2>
+                <div class="why-grid">
+                    <div class="why-item">
+                        <i data-lucide="shield-check" size="35"></i>
+                        <h4>Privasi Mutlak</h4>
+                        <p>Akses ke pulau dan resor privat yang tertutup dari keramaian publik.</p>
+                    </div>
+                    <div class="why-item">
+                        <i data-lucide="crown" size="35"></i>
+                        <h4>Layanan VIP</h4>
+                        <p>Pendampingan pribadi yang memastikan segala kebutuhan Tuan dan Nyonya terpenuhi.</p>
+                    </div>
+                    <div class="why-item">
+                        <i data-lucide="map-pin" size="35"></i>
+                        <h4>Destinasi Rahasia</h4>
+                        <p>Jaringan luas ke wilayah-wilayah eksotis yang jarang diketahui dunia luar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tours" class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 2.5rem; font-family: 'Playfair Display', serif;">Destinasi Pilihan Nusantara</h2>
+                <p style="color: var(--secondary);">Pilih perjalanan impian Tuan dan Nyonya yang telah kami kurasi.</p>
+            </div>
+            <div class="tour-grid" id="tour-list"></div>
+        </section>
+
+        <section class="faq-section" id="faq">
+            <div class="container">
+                <div style="text-align: center;">
+                    <h2 style="font-size: 2.2rem; font-family: 'Playfair Display', serif;">Pertanyaan Umum</h2>
+                    <p style="color: #888; margin-top: 10px;">Segala informasi yang Tuan dan Nyonya butuhkan.</p>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-box">
+                        <button class="faq-header">Bagaimana cara memesan paket? <i data-lucide="chevron-down"></i></button>
+                        <div class="faq-content"><p>Cukup pilih destinasi, isi formulir reservasi, dan konsultan perjalanan kami akan menghubungi melalui WhatsApp dalam waktu maksimal 2 jam.</p></div>
+                    </div>
+                    <div class="faq-box">
+                        <button class="faq-header">Apakah bisa menyesuaikan jadwal? <i data-lucide="chevron-down"></i></button>
+                        <div class="faq-content"><p>Sangat bisa. Kami menyediakan layanan kustomisasi penuh sesuai dengan preferensi waktu dan aktivitas Tuan dan Nyonya.</p></div>
+                    </div>
+                    <div class="faq-box">
+                        <button class="faq-header">Apa saja fasilitas yang termasuk? <i data-lucide="chevron-down"></i></button>
+                        <div class="faq-content"><p>Seluruh paket mencakup transportasi pribadi, akomodasi mewah bintang 5, konsumsi kuliner terbaik, dan asuransi perjalanan premium.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal">
+        <div class="modal-card">
+            <button class="close-btn" onclick="closeModal()"><i data-lucide="x" style="width:18px"></i></button>
+            <h3 style="margin-bottom: 8px; font-family: 'Playfair Display', serif; font-size: 1.8rem;">Formulir Reservasi</h3>
+            <p style="font-size: 0.85rem; color: var(--secondary); margin-bottom: 25px;">Mohon lengkapi data Tuan / Nyonya di bawah ini.</p>
+            <input type="text" id="fname" placeholder="Nama Lengkap">
+            <input type="tel" id="fphone" placeholder="Nomor WhatsApp">
+            <select id="ftour">
+                <option value="">Pilih Tujuan Wisata</option>
+                <option>Ubud Zen Sanctuary</option>
+                <option>Komodo Private Yacht</option>
+                <option>Raja Ampat Luxury</option>
+                <option>Bromo Gold Sunrise</option>
+                <option>Mandalika Retreat</option>
+                <option>Toraja Heritage</option>
+                <option>Danau Toba Premium</option>
+                <option>Wakatobi Blue Ocean</option>
+                <option>Nusa Penida Secret</option>
+                <option>Bangka Belitung Isle</option>
+                <option>Derawan Lagoon</option>
+                <option>Borobudur Morning</option>
+            </select>
+            <textarea id="fmsg" rows="3" placeholder="Pesan atau permintaan khusus (Opsional)"></textarea>
+            <button class="btn-main" style="width: 100%;" onclick="submitOrder()">Kirim Permintaan</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="logo" style="justify-content: center; margin-bottom: 20px;"><span>F</span>aisland*</div>
+        <p>&copy; 2026 Faisland Indonesia. Seni Menjelajahi Nusantara.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // FUNGSI BLUR EXPLORE (ENHANCED)
+        function exploreNow() {
+            const cover = document.getElementById('luxury-cover');
+            cover.classList.add('fade-out');
+            document.body.classList.remove('locked');
+            
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 1500);
+        }
+
+        const data = [
+            { n: "Ubud Zen Sanctuary", p: "2.5jt", r: 4.9, img: "https://i.pinimg.com/1200x/02/21/ad/0221ad079845c3157be2a3e2bef978ce.jpg", d: "Ketenangan batin di antara terasering Bali." },
+            { n: "Komodo Private Yacht", p: "8.5jt", r: 5.0, img: "https://i.pinimg.com/1200x/a0/c5/c9/a0c5c9d515a006ec4f46b5d6b5c8bf01.jpg", d: "Berlayar mewah menembus habitat naga purba." },
+            { n: "Raja Ampat Luxury", p: "15.0jt", r: 5.0, img: "https://i.pinimg.com/1200x/19/e6/b8/19e6b8556b474bf3e62f304a034c2893.jpg", d: "Penyelaman eksklusif di jantung biodiversitas maritim." },
+            { n: "Bromo Gold Sunrise", p: "1.8jt", r: 4.8, img: "https://i.pinimg.com/736x/a9/0b/46/a90b46ebe4b9737dfc8d7fe36fa9d3bf.jpg", d: "Melihat fajar pertama di atas kawah megah." },
+            { n: "Mandalika Retreat", p: "3.2jt", r: 4.7, img: "https://i.pinimg.com/1200x/7b/21/66/7b216619325603cf4e05fbe288895b3e.jpg", d: "Relaksasi di garis pantai Lombok yang masih murni." },
+            { n: "Toraja Heritage", p: "5.5jt", r: 4.9, img: "https://i.pinimg.com/736x/1c/ec/b4/1cecb4bb768aa274e93c460f6c743b3c.jpg", d: "Ritual sakral dan arsitektur rumah Tongkonan." },
+            { n: "Danau Toba Premium", p: "4.5jt", r: 4.8, img: "https://i.pinimg.com/736x/0f/87/70/0f8770462da35815cca6bc06865faddd.jpg", d: "Keajaiban kaldera purba dan kekayaan budaya Batak." },
+            { n: "Wakatobi Blue Ocean", p: "9.8jt", r: 4.9, img: "https://i.pinimg.com/736x/e0/3e/62/e03e6228d43de862c3e2833cda98116f.jpg", d: "Surga bawah laut tersembunyi dengan air sebening kristal." },
+            { n: "Nusa Penida Secret", p: "2.1jt", r: 4.7, img: "https://i.pinimg.com/1200x/d9/8a/47/d98a47bbb6893512ea19ffa4aaad835e.jpg", d: "Tebing ikonik yang memeluk samudera biru." },
+            { n: "Bangka Belitung Isle", p: "2.8jt", r: 4.8, img: "https://i.pinimg.com/1200x/55/8e/4d/558e4dd0765062f6a8ef13aa322f1582.jpg", d: "Island hopping di antara formasi granit artistik." },
+            { n: "Derawan Lagoon", p: "7.5jt", r: 4.9, img: "https://i.pinimg.com/1200x/c2/03/53/c2035387cb22b8b9cd34868b7bf8ca20.jpg", d: "Berenang bersama ubur-ubur ramah di danau terpencil." },
+            { n: "Borobudur Morning", p: "2.2jt", r: 5.0, img: "https://i.pinimg.com/736x/de/0b/ea/de0beac1ea08986776f0b3830a5ed1ef.jpg", d: "Sarapan fajar di pelataran candi termegah dunia." }
+        ];
+
+        const list = document.getElementById('tour-list');
+        list.innerHTML = data.map(i => `
+            <div class="card">
+                <div class="card-img">
+                    <img src="${i.img}?auto=format&fit=crop&w=500">
+                    <div class="badge-price">Mulai IDR ${i.p}</div>
+                </div>
+                <div class="card-body">
+                    <div class="rating">
+                        <i data-lucide="star" style="width:12px; fill:#ffc107"></i>
+                        <span>${i.r} — Sempurna</span>
+                    </div>
+                    <h5>${i.n}</h5>
+                    <p>${i.d}</p>
+                    <button class="btn-sm" onclick="openModal('${i.n}')">Pesan Sekarang</button>
+                </div>
+            </div>
+        `).join('');
+        lucide.createIcons();
+
+        document.querySelectorAll('.faq-header').forEach(h => {
+            h.addEventListener('click', () => {
+                const b = h.parentElement;
+                b.classList.toggle('active');
+            });
+        });
+
+        function openModal(name = "") {
+            document.getElementById('modal').style.display = 'flex';
+            if(name) document.getElementById('ftour').value = name;
+        }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+        
+        function submitOrder() {
+            const n = document.getElementById('fname').value;
+            const t = document.getElementById('ftour').value;
+            if(n && t) {
+                alert(`Terima kasih Tuan/Nyonya ${n}. Permintaan Anda untuk ${t} telah kami terima.`);
+                closeModal();
+            } else { alert("Mohon lengkapi Nama dan Tujuan Tuan/Nyonya."); }
+        }
+    </script>
+</body>
+</html>
